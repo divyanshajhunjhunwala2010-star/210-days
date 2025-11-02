@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Happy 7 Months 💖</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+    color: white;
+    background: linear-gradient(135deg, #ff3366, #ff6699, #ff99cc, #ff3366);
+    background-size: 400% 400%;
+    animation: gradientShift 10s ease infinite;
+    text-align: center;
+  }
+
+  @keyframes gradientShift {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+  }
+
+  h1 {
+    font-size: 2.3em;
+    margin-top: 80px;
+    text-shadow: 0 0 15px #fff;
+  }
+
+  p {
+    width: 80%;
+    max-width: 600px;
+    margin: 20px auto;
+    font-size: 1.1em;
+    line-height: 1.6;
+    text-shadow: 0 0 10px rgba(255,255,255,0.7);
+  }
+
+  button {
+    background-color: #fff;
+    color: #ff3366;
+    border: none;
+    border-radius: 30px;
+    padding: 15px 25px;
+    font-size: 1.1em;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(255,255,255,0.7);
+    transition: all 0.3s ease;
+  }
+
+  button:hover {
+    background-color: #ff6699;
+    color: white;
+  }
+
+  iframe {
+    display: none;
+    margin-top: 20px;
+  }
+
+  .footer {
+    position: absolute;
+    bottom: 15px;
+    width: 100%;
+    font-size: 0.9em;
+    opacity: 0.8;
+  }
+
+  .heart {
+    position: fixed;
+    width: 20px;
+    height: 20px;
+    background: rgba(255,255,255,0.8);
+    transform: rotate(45deg);
+    animation: floatUp 5s linear infinite;
+  }
+
+  .heart::before,
+  .heart::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: rgba(255,255,255,0.8);
+    border-radius: 50%;
+  }
+
+  .heart::before {
+    top: -10px;
+    left: 0;
+  }
+
+  .heart::after {
+    left: 10px;
+    top: 0;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(0) rotate(45deg); opacity: 1; }
+    100% { transform: translateY(-800px) rotate(45deg); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+  <h1>Happy Seven Months, Baby 💞</h1>
+  <p>heyyyy babyyyyy HAPPY SEVEN MONTHS OH MY FUCLING GOD I CANT BELIEVE ITS BEEN 7 MONTHS SINCE YOU HAVE HANDLED MY CRAZY...hehehehehehehhe....i looooooove you so so sos os oooo much...our relationship has been a roller coaster of emotions, figths and misunderstadning, but the only thing that alwasy protects a relationship from falling apart is love and truts...im really glad nothing happened to those two things at any point in ourrelationship...honestly, time flew by realy quick, and im really glad we put up with each others shit, and i dont want to make this long becayseeeeeee im gonna start crying, i love you SO MUCH.</p>
+  
+  <button id="surpriseBtn">Click here for a surprise 💝</button>
+
+  <iframe id="song" width="0" height="0" src="" frameborder="0" allow="autoplay"></iframe>
+
+  <iframe id="cake" src="" width="100%" height="500px" frameborder="0"></iframe>
+
+  <div class="footer">ps, im horrible at coding and viraj had it in ibdp, so i took help from him, but he was travelling and is coming back on the 2nd, so ill have to make it tab hi, sorry for the delay 💌</div>
+
+<script>
+  const btn = document.getElementById("surpriseBtn");
+  const song = document.getElementById("song");
+  const cake = document.getElementById("cake");
+
+  btn.addEventListener("click", () => {
+    song.src = "https://www.youtube.com/embed/uJ_1HMAGb4k?autoplay=1";
+    cake.src = "https://sherryuser.github.io/cake-blow/";
+    cake.style.display = "block";
+    btn.style.display = "none";
+  });
+
+  // floating hearts
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.top = window.innerHeight + "px";
+    heart.style.background = "rgba(255," + (100 + Math.random() * 155) + ", " + (150 + Math.random() * 105) + ", 0.8)";
+    heart.style.animationDuration = 3 + Math.random() * 5 + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 8000);
+  }
+
+  setInterval(createHeart, 400);
+
+  // heart trail
+  document.addEventListener("mousemove", e => {
+    const trail = document.createElement("div");
+    trail.className = "heart";
+    trail.style.left = e.pageX + "px";
+    trail.style.top = e.pageY + "px";
+    trail.style.width = "10px";
+    trail.style.height = "10px";
+    document.body.appendChild(trail);
+    setTimeout(() => trail.remove(), 1000);
+  });
+</script>
+</body>
+</html>
